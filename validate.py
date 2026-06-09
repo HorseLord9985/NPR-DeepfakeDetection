@@ -12,7 +12,8 @@ def validate(model, opt):
     with torch.no_grad():
         y_true, y_pred = [], []
         for img, label in data_loader:
-            in_tens = img.cuda()
+            device = next(model.parameters()).device
+            in_tens = img.to(device)
             y_pred.extend(model(in_tens).sigmoid().flatten().tolist())
             y_true.extend(label.flatten().tolist())
 
