@@ -5,7 +5,7 @@ from networks.resnet import resnet50
 
 opt = TestOptions().parse(print_options=False)
 
-opt.dataroot = "./datasets/glide_50_27"
+opt.dataroot = "./datasets/my"
 opt.classes = ['']
 opt.no_resize = 0
 opt.no_crop = 0
